@@ -7,10 +7,10 @@ import { COACH_QUESTION_LIMIT, readCoachReply, type CoachMessage } from "@/lib/c
 
 type Conversation = { configured: boolean; messages: CoachMessage[] };
 
-export default function CoachConversation() {
+export default function CoachConversation({ initialQuestion }: { initialQuestion: string }) {
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(initialQuestion);
   const [pending, setPending] = useState<string | null>(null);
   const [clearing, setClearing] = useState(false);
   const [error, setError] = useState("");
