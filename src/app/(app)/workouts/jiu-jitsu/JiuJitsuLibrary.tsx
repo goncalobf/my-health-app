@@ -8,26 +8,31 @@ import { JIU_JITSU } from "@/lib/jiu-jitsu";
 import {
   jiuJitsuFormats,
   jiuJitsuLevels,
-  jiuJitsuTechniques,
+  jiuJitsuCategories,
+  filterJiuJitsuTechniques,
+  type JiuJitsuCategory,
   type JiuJitsuFormat,
   type JiuJitsuLevel,
   type JiuJitsuTechnique,
 } from "@/lib/jiu-jitsu-curriculum";
 
 const formats = ["gi", "no-gi"] as const;
-const levels = ["Beginner", "Intermediate", "Advanced", "All"] as const;
+const practiceLevels = ["Beginner", "Intermediate", "Advanced"] as const;
+const levels = ["All", ...practiceLevels] as const;
 
 export default function JiuJitsuLibrary() {
   const [format, setFormat] = useState<JiuJitsuFormat>("gi");
-  const [level, setLevel] = useState<JiuJitsuLevel | "All">("Beginner");
+  const [level, setLevel] = useState<JiuJitsuLevel | "All">("All");
+  const [category, setCategory] = useState<JiuJitsuCategory | "All">("All");
   const [search, setSearch] = useState("");
   const [logging, setLogging] = useState(false);
-  const query = search.trim().toLowerCase();
-  const techniques = jiuJitsuTechniques.filter((technique) =>
-    (technique.format === "both" || technique.format === format) &&
-    (level === "All" || technique.level === level) &&
-    `${technique.name} ${technique.position}`.toLowerCase().includes(query),
-  );
+  const techniques = filterJiuJitsuTechniques({ format, level, category, search });
+  const groups = (level === "All" ? practiceLevels : [level])
+    .map((practiceLevel) => ({
+      practiceLevel,
+      techniques: techniques.filter((technique) => technique.level === practiceLevel),
+    }))
+    .filter((group) => group.techniques.length > 0);
 
   return (
     <div className="space-y-5">
@@ -76,8 +81,22 @@ export default function JiuJitsuLibrary() {
               </button>
             ))}
           </div>
-          {level !== "All" && <p className="mt-2 text-xs leading-relaxed text-muted">{jiuJitsuLevels[level]}</p>}
         </div>
+
+        <label className="block">
+          <span className="label mb-2 block">Skill area</span>
+          <span className="relative block">
+            <select
+              className="input pr-10"
+              value={category}
+              onChange={(event) => setCategory(jiuJitsuCategories.find((item) => item === event.target.value) ?? "All")}
+            >
+              <option value="All">All areas</option>
+              {jiuJitsuCategories.map((item) => <option key={item}>{item}</option>)}
+            </select>
+            <ChevronDown size={17} aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
+          </span>
+        </label>
 
         <div className="relative">
           <Search size={17} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
@@ -99,18 +118,34 @@ export default function JiuJitsuLibrary() {
             {techniques.length} {techniques.length === 1 ? "technique" : "techniques"}
           </p>
         </div>
-        {techniques.length ? (
-          <ul className="space-y-2">
-            {techniques.map((technique) => (
-              <li key={`${format}:${technique.id}`}>
-                <TechniqueCard technique={technique} format={format} showLevel={level === "All"} />
-              </li>
+        {groups.length ? (
+          <div className="space-y-6">
+            {groups.map(({ practiceLevel, techniques }) => (
+              <section key={practiceLevel} aria-labelledby={`practice-${practiceLevel.toLowerCase()}`}>
+                <div className="mb-3 border-l-2 border-accent/70 pl-3">
+                  <h3 id={`practice-${practiceLevel.toLowerCase()}`} className="font-extrabold">
+                    {practiceLevel} <span className="ml-1 text-sm font-medium text-muted">· {techniques.length}</span>
+                  </h3>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">{jiuJitsuLevels[practiceLevel]}</p>
+                </div>
+                <ul className="space-y-2">
+                  {techniques.map((technique) => (
+                    <li key={`${format}:${technique.id}`}>
+                      <TechniqueCard technique={technique} format={format} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         ) : (
           <div className="card space-y-3 p-4">
-            <p className="text-sm text-muted">No techniques match your search in this view.</p>
-            <button type="button" className="btn-ghost min-h-11" onClick={() => setSearch("")}>Clear search</button>
+            <p className="text-sm text-muted">No techniques match these filters.</p>
+            <button type="button" className="btn-ghost min-h-11" onClick={() => {
+              setSearch("");
+              setCategory("All");
+              setLevel("All");
+            }}>Clear filters</button>
           </div>
         )}
       </section>
@@ -124,10 +159,9 @@ export default function JiuJitsuLibrary() {
   );
 }
 
-function TechniqueCard({ technique, format, showLevel }: {
+function TechniqueCard({ technique, format }: {
   technique: JiuJitsuTechnique;
   format: JiuJitsuFormat;
-  showLevel: boolean;
 }) {
   const [showVideo, setShowVideo] = useState(false);
   const demonstrationId = useId();
@@ -141,7 +175,7 @@ function TechniqueCard({ technique, format, showLevel }: {
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-extrabold">{technique.name}</span>
           <span className="mt-0.5 block text-xs text-muted">
-            {technique.position}{showLevel && ` · ${technique.level}`}
+            {technique.position}
           </span>
         </span>
         <ChevronDown size={18} aria-hidden="true" className="shrink-0 text-muted group-open:rotate-180" />

@@ -1,3 +1,5 @@
+import { additionalJiuJitsuTechniques } from "./jiu-jitsu-techniques";
+
 export const jiuJitsuFormats = {
   gi: {
     name: "Gi",
@@ -18,6 +20,16 @@ export const jiuJitsuLevels = {
 export type JiuJitsuFormat = keyof typeof jiuJitsuFormats;
 export type JiuJitsuLevel = keyof typeof jiuJitsuLevels;
 
+export const jiuJitsuCategories = [
+  "Movement & standing",
+  "Guard",
+  "Sweeps",
+  "Passing",
+  "Top control",
+  "Escapes & defense",
+] as const;
+export type JiuJitsuCategory = (typeof jiuJitsuCategories)[number];
+
 interface JiuJitsuDemonstration {
   videoId: string;
   credit: string;
@@ -28,6 +40,7 @@ export type JiuJitsuTechnique = {
   id: string;
   name: string;
   level: JiuJitsuLevel;
+  category: JiuJitsuCategory;
   position: string;
   cues: readonly [string, string];
   example: string;
@@ -49,6 +62,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "Im-V012Q9v0", credit: "Brian Glick" },
     },
     level: "Beginner",
+    category: "Escapes & defense",
     position: "Bottom mount",
     cues: ["Keep your elbows close and turn onto one side.", "Move your hips away and connect your elbow and knee before recovering guard."],
     example: "Your partner sits low in mount. You make enough space to catch one ankle in half guard, then recover a knee shield.",
@@ -64,6 +78,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "ob-pB-7B7m8", credit: "BJJ Fanatics", startSeconds: 196 },
     },
     level: "Beginner",
+    category: "Escapes & defense",
     position: "Bottom side control",
     cues: ["Build frames at the shoulder line and hip.", "Move your hips away far enough to bring a knee between you and your partner."],
     example: "Your partner settles chest-to-chest after a pass. You frame, slide your hips away and bring your near knee back inside.",
@@ -79,6 +94,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "9TRErC6vbKo", credit: "Absolute MMA St Kilda - Melbourne" },
     },
     level: "Beginner",
+    category: "Escapes & defense",
     position: "Bottom back control",
     cues: ["Manage the top hand before trying to remove a hook.", "Work a shoulder toward the mat, then turn in as your hips clear the hook."],
     example: "Your partner starts with a seatbelt and two hooks. You control the top hand, clear one hook and turn to face them in half guard.",
@@ -93,6 +109,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "PKQEms4w9T4", credit: "JonThomasBJJ" },
     },
     level: "Beginner",
+    category: "Guard",
     position: "Open guard",
     cues: ["Use one collar grip and one sleeve grip to keep a connection.", "Keep a foot between you and the passer and follow their direction with your hips."],
     example: "A standing passer steps to your sleeve side. You rotate your hips to face them and replace your foot on their hip.",
@@ -107,6 +124,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "2s5gSFeBdDw", credit: "Troy Skidmore-BJJ Coach" },
     },
     level: "Beginner",
+    category: "Passing",
     position: "Standing guard pass",
     cues: ["Control the trouser fabric near the knees and stay balanced over your feet.", "Guide both knees aside and circle toward the space you made before settling."],
     example: "Your partner has both feet off your hips. You guide the knees left, step right and settle as they try to square up.",
@@ -121,6 +139,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "RWSnS3fp4O8", credit: "Howcast" },
     },
     level: "Beginner",
+    category: "Sweeps",
     position: "Closed guard sweep",
     cues: ["Use collar-and-sleeve grips to draw your kneeling partner forward.", "Turn onto a hip and use your legs together to redirect their weight to the controlled sleeve side."],
     example: "Your partner shifts weight forward from their heels. You use the sweep and follow the turn all the way to a balanced top position.",
@@ -135,6 +154,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "kOWLEprbvZQ", credit: "Thunder Plus Wrestling" },
     },
     level: "Beginner",
+    category: "Movement & standing",
     position: "Standing clinch",
     cues: ["Keep a staggered base and your elbows near your sides.", "Swim an arm inside for an underhook as the space opens."],
     example: "Your partner swims inside on the right. You stay balanced and recover inside position on the left without pulling on their neck.",
@@ -149,6 +169,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "AdGAoMP-GiY", credit: "Brian Glick", startSeconds: 135 },
     },
     level: "Beginner",
+    category: "Guard",
     position: "Bottom half guard",
     cues: ["Stay on your side and keep your top knee between your chest and your partner.", "Connect your upper-body frames to the shield before looking for a sweep or guard recovery."],
     example: "The top player starts flattening you. You create room at the shoulder and slide your knee back inside before they settle.",
@@ -163,6 +184,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "a2DCxDMZpE8", credit: "Brian Glick" },
     },
     level: "Beginner",
+    category: "Sweeps",
     position: "Seated guard sweep",
     cues: ["Use an inside hook and an upper-body connection to move your partner off center.", "Fall to your side and follow the sweep into top position."],
     example: "Your kneeling partner brings their weight forward. You tip them toward the side where their arm is controlled and follow to the top.",
@@ -178,6 +200,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "oDy9eABG280", credit: "FightInfo" },
     },
     level: "Beginner",
+    category: "Escapes & defense",
     position: "Submission awareness",
     cues: ["Notice when an elbow separates from your ribs while the rest of your body is pinned.", "Agree on a catch-and-release signal with your partner before starting."],
     example: "Your instructor freezes a mounted armbar setup before extension. You identify the trapped arm, tap and both partners reset.",
@@ -193,6 +216,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "YApn_wTXfYQ", credit: "Less Impressed More Involved BJJ", startSeconds: 296 },
     },
     level: "Intermediate",
+    category: "Passing",
     position: "Half guard passing",
     cues: ["Secure inside upper-body control before cutting across the thigh.", "Clear the trapped foot and settle before moving on."],
     example: "The bottom player starts turning in for an underhook. You recover inside control and finish the pass when their shoulder comes back to the mat.",
@@ -208,6 +232,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "GCq_k6_R63w", credit: "Jiu Jitsu X Factor" },
     },
     level: "Intermediate",
+    category: "Top control",
     position: "Top back control",
     cues: ["Keep your chest connected to your partner’s upper back as they turn.", "Follow their hips and replace a lost hook before changing position."],
     example: "Your partner clears a low hook and starts sliding their shoulder to the mat. You follow the turn and recover the hook before they face you.",
@@ -223,6 +248,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "syGmXI_uY8M", credit: "BJJ Fanatics" },
     },
     level: "Intermediate",
+    category: "Sweeps",
     position: "Bottom half guard",
     cues: ["Use your underhook to come up onto an elbow and then a knee.", "Read whether your partner’s weight is moving forward or away before choosing a finish."],
     example: "Top drives into you as you come up. You switch underneath their pressure and follow the reversal to top half guard.",
@@ -237,6 +263,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "Ct5yCkAxuis", credit: "JonThomasBJJ" },
     },
     level: "Intermediate",
+    category: "Guard",
     position: "Open guard",
     cues: ["Use the outside hook on the lead leg with an ankle or trouser grip.", "Adjust your hip angle when the passer squares up to weaken the hook."],
     example: "Your partner steps their hooked leg back. You release the hook, square up and recover a collar-and-sleeve connection.",
@@ -251,6 +278,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "rJ1riYc4ifo", credit: "Gracie Barra Aliso Viejo" },
     },
     level: "Intermediate",
+    category: "Guard",
     position: "Open guard",
     cues: ["Use sleeve grips and a foot on a biceps line to manage distance.", "Angle your hips and replace a lost foot frame before the passer gets chest-to-chest."],
     example: "The passer strips your left foot while circling. You keep the opposite sleeve connection and replace your left foot on their hip.",
@@ -265,6 +293,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "lCNAblVsST0", credit: "TrumpetDanBJJ" },
     },
     level: "Intermediate",
+    category: "Guard",
     position: "Sit-up guard to back",
     cues: ["Use a cross-sleeve grip to move an elbow across your centerline.", "Move your hips around the corner while keeping a connection to your partner."],
     example: "You sit up from closed guard with a cross-sleeve grip. Your partner posts to recover balance, giving you room to move around the exposed side.",
@@ -279,6 +308,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "cUCc-imWKn8", credit: "Tiger Muay Thai and MMA Training Camp, Phuket, Thailand" },
     },
     level: "Intermediate",
+    category: "Passing",
     position: "Butterfly guard passing",
     cues: ["Connect around the waist once you are close enough to keep your base.", "Clear one butterfly hook at a time and settle after your hips clear."],
     example: "Your partner pulls both knees close and waits to elevate you. You widen your base and clear the nearer hook before moving higher.",
@@ -293,6 +323,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "NtVCL6fHkbU", credit: "Pica Pau Jiu Jitsu & Grappling", startSeconds: 276 },
     },
     level: "Intermediate",
+    category: "Guard",
     position: "Seated guard to single leg",
     cues: ["Connect to the lead leg while it is within reach.", "Bring your feet under you and rise with your posture stacked."],
     example: "The standing passer leaves their lead leg close as they reach for your ankles. You connect to the leg and come up to a balanced single-leg position.",
@@ -307,6 +338,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "MRRKotYuRY8", credit: "Tony Casarez" },
     },
     level: "Intermediate",
+    category: "Guard",
     position: "Seated guard",
     cues: ["Keep shin contact and stay connected to the standing partner’s lead leg.", "Use their weight shift to get underneath or return to seated guard."],
     example: "Your partner steps heavy on the lead leg. You stay upright until they shift off it, then follow into single-leg X guard.",
@@ -322,6 +354,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "XvsneDpJ18Y", credit: "Knight Jiu-Jitsu", startSeconds: 20 },
     },
     level: "Intermediate",
+    category: "Escapes & defense",
     position: "Submission awareness",
     cues: ["Notice the one-arm-in, one-arm-out shape as a guard player turns their hips.", "Use early recognition as the cue to pause and reset in partner practice."],
     example: "During a closed-guard round, one of your arms slips outside and your partner starts to angle. You identify the risk at the setup and reset before any squeeze.",
@@ -337,6 +370,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "MTPxvLfW_co", credit: "Brian Glick", startSeconds: 165 },
     },
     level: "Advanced",
+    category: "Passing",
     position: "Open guard passing",
     cues: ["Move the near leg across your centerline and follow with your feet.", "Control the hip angle as you settle, then reassess if the knees come back inside."],
     example: "The guard player follows your outside pass with their near knee. You redirect the leg across, settle and switch passes if their hips square up again.",
@@ -352,6 +386,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "FkMAgCwic3s", credit: "REALIZE BJJ LIFE" },
     },
     level: "Advanced",
+    category: "Top control",
     position: "Top control transition",
     cues: ["Read the near knee coming inside as a cue to move around the shoulders.", "Keep your weight centered as you switch sides and settle on the open side."],
     example: "Bottom recovers a knee toward your hips. You circle through north-south and stabilize on the other side before they can square up.",
@@ -367,6 +402,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "mlx3jwJ3AoU", credit: "stuartcooperfilms", startSeconds: 158 },
     },
     level: "Advanced",
+    category: "Top control",
     position: "Mount transition",
     cues: ["As your partner turns to one side, adjust your base to follow their hips.", "Keep shoulder connection and decide whether to take the back or return to mount."],
     example: "Bottom turns to start an elbow escape. You follow into technical mount and stay on top when they turn flat instead of forcing a back take.",
@@ -381,6 +417,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "xwERZYBqP9Q", credit: "JonThomasBJJ Plus" },
     },
     level: "Advanced",
+    category: "Guard",
     position: "Open guard",
     cues: ["Use the loose lapel as a connection while your feet manage distance.", "Release the grip and rebuild a conventional guard if it costs you hip mobility."],
     example: "The passer circles away from your lapel connection. You release it, square your hips and rebuild collar-and-sleeve before their knees pass yours.",
@@ -395,6 +432,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "H3LrQkS0Z4Y", credit: "ALLIANCE JIU JITSU  |  KELLER by Sam Snow" },
     },
     level: "Advanced",
+    category: "Passing",
     position: "Passing sequence",
     cues: ["Use gi grips to keep a connection when the bottom knee blocks your cut.", "Change the angle with the long step, then settle only after your hips clear."],
     example: "The bottom player turns a knee across your knee-cut path. You use that turn to change directions and settle past their legs.",
@@ -409,6 +447,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       gi: { videoId: "roz-WEPGOG0", credit: "SPECTRUM JIU JITSU", startSeconds: 533 },
     },
     level: "Advanced",
+    category: "Guard",
     position: "Guard retention",
     cues: ["Use the inside hook and a fabric grip to track the passer’s lead leg.", "Create enough hip angle to free your knee and recover a foot frame."],
     example: "The passer starts a knee cut and blocks your first knee-shield recovery. You follow the lead leg with the hook and square back to open guard.",
@@ -423,6 +462,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "3DVqHezh9hI", credit: "Jason Rau | No-Gi Jiu-Jitsu Coach", startSeconds: 42 },
     },
     level: "Advanced",
+    category: "Guard",
     position: "Guard transition",
     cues: ["Pivot onto your side to follow a standing partner’s near leg.", "Keep an inside knee frame and return to open guard if the leg moves out of range."],
     example: "A passer steps close as you recover from a supine guard. You briefly connect to the leg, then square up when they step away.",
@@ -437,6 +477,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "kvvEPoozmDs", credit: "Pica Pau Jiu Jitsu & Grappling" },
     },
     level: "Advanced",
+    category: "Passing",
     position: "Dynamic guard passing",
     cues: ["Shift your weight toward your posts as the bottom player elevates.", "Follow the open hip and settle only after your knees clear the guard."],
     example: "A butterfly player tries to tip you as you advance. You use the elevation to change angles, then land balanced beside their hip.",
@@ -451,6 +492,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "3TgVQ-rmS8w", credit: "Chewjitsu" },
     },
     level: "Advanced",
+    category: "Top control",
     position: "Top turtle",
     cues: ["Follow the hips from the side and keep your base as your partner tries to sit through.", "Take the exposed back only when you can keep shoulder and hip connection."],
     example: "Your partner turns toward seated guard. You follow their hips, keep chest-to-back contact and recover a hook when the angle opens.",
@@ -466,13 +508,33 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
       "no-gi": { videoId: "fkl93-NakrI", credit: "Patrick Donabedian BJJ" },
     },
     level: "Advanced",
+    category: "Escapes & defense",
     position: "Submission awareness",
     cues: ["Identify which knee is trapped and where your partner’s legs block it.", "Pause and reset with your partner before either person applies pressure or rotates."],
     example: "In a transitions round, your partner traps your knee line. You call the position and reset before anyone attempts a finish or late escape.",
     drill: "Ask your instructor to show permitted positions for your class. Freeze each setup, name the trapped leg and discuss when to tap or reset.",
     checkpoint: "Identify the position and trapped knee early enough to stop safely.",
   },
+  ...additionalJiuJitsuTechniques,
 ];
+
+export function filterJiuJitsuTechniques({
+  format, level = "All", category = "All", search = "",
+}: {
+  format: JiuJitsuFormat;
+  level?: JiuJitsuLevel | "All";
+  category?: JiuJitsuCategory | "All";
+  search?: string;
+}) {
+  const terms = search.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return jiuJitsuTechniques.filter((technique) => {
+    if (technique.format !== "both" && technique.format !== format) return false;
+    if (level !== "All" && technique.level !== level) return false;
+    if (category !== "All" && technique.category !== category) return false;
+    const text = `${technique.name} ${technique.position} ${technique.category}`.toLowerCase();
+    return terms.every((term) => text.includes(term));
+  });
+}
 
 export function jiuJitsuCoachQuestion(techniqueId: unknown, format: unknown) {
   if (format !== "gi" && format !== "no-gi") return "";

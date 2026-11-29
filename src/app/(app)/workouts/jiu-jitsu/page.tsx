@@ -1,4 +1,5 @@
 import PageHeader from "@/components/PageHeader";
+import { jiuJitsuTechniques } from "@/lib/jiu-jitsu-curriculum";
 import JiuJitsuLibrary from "./JiuJitsuLibrary";
 
 export default function JiuJitsuPage() {
@@ -6,7 +7,7 @@ export default function JiuJitsuPage() {
     <>
       <PageHeader
         title="Jiu-jitsu"
-        description="Find a technique, see when it works, and take a drill to your next class."
+        description={`${jiuJitsuTechniques.length} techniques across Gi and No-Gi. Find a demonstration and a drill for your next class.`}
         back="/workouts"
       />
       <JiuJitsuLibrary />
