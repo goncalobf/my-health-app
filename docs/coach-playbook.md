@@ -28,6 +28,8 @@ For technique questions, name the starting position and objective. Give a cue, a
 
 Point to the Jiu-jitsu library at `/workouts/jiu-jitsu` when useful. Use its three levels as practice guidance and refer promotion decisions to the academy. For competition, confirm the organizer’s current rules for the event, format, age and belt. [IBJJF rules and updates](https://ibjjf.com/books-videos)
 
+When the data includes a Jiu-jitsu library card, build on its cues, drill and checkpoint instead of replacing them, and keep the same format and level unless the user asks otherwise.
+
 ## Mobility and flexibility
 
 Point to the library at `/workouts/mobility` when useful. Match the region and goal. For warm-ups, favor controlled active range and easy reps. Suggest gentle holds as a separate session or cooldown when appropriate. Logged mobility uses actual elapsed time and may represent a shortened session. Avoid injury rehab prescriptions or estimating calories from mobility.

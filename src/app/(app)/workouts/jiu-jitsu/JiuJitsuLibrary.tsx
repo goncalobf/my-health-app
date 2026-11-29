@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { CalendarPlus, ChevronDown, Mic, Search, Sparkles } from "lucide-react";
 import LogPastActivityModal from "@/components/LogPastActivityModal";
 import { JIU_JITSU } from "@/lib/jiu-jitsu";
@@ -10,11 +11,10 @@ import {
   jiuJitsuLevels,
   jiuJitsuCategories,
   filterJiuJitsuTechniques,
-  type JiuJitsuCategory,
-  type JiuJitsuFormat,
-  type JiuJitsuLevel,
+  jiuJitsuFilterQuery,
+  parseJiuJitsuFilters,
+  type JiuJitsuFilters,
 } from "@/lib/jiu-jitsu-curriculum";
-
 import TechniqueCard from "./TechniqueCard";
 
 const formats = ["gi", "no-gi"] as const;
@@ -22,12 +22,17 @@ const practiceLevels = ["Beginner", "Intermediate", "Advanced"] as const;
 const levels = ["All", ...practiceLevels] as const;
 
 export default function JiuJitsuLibrary() {
-  const [format, setFormat] = useState<JiuJitsuFormat>("gi");
-  const [level, setLevel] = useState<JiuJitsuLevel | "All">("All");
-  const [category, setCategory] = useState<JiuJitsuCategory | "All">("All");
-  const [search, setSearch] = useState("");
+  const searchParams = useSearchParams();
+  const [filters, setFilters] = useState(() => parseJiuJitsuFilters(Object.fromEntries(searchParams)));
   const [logging, setLogging] = useState(false);
-  const techniques = filterJiuJitsuTechniques({ format, level, category, search });
+  const { format, level, category, search } = filters;
+  const techniques = filterJiuJitsuTechniques(filters);
+  const update = (change: Partial<JiuJitsuFilters>) => setFilters((current) => ({ ...current, ...change }));
+
+  useEffect(() => {
+    window.history.replaceState(null, "", `${window.location.pathname}${jiuJitsuFilterQuery(filters)}`);
+  }, [filters]);
+
   const groups = (level === "All" ? practiceLevels : [level])
     .map((practiceLevel) => ({
       practiceLevel,
@@ -70,7 +75,7 @@ export default function JiuJitsuLibrary() {
               type="button"
               className={`${format === item ? "btn-primary" : "btn-ghost"} min-h-11`}
               aria-pressed={format === item}
-              onClick={() => setFormat(item)}
+              onClick={() => update({ format: item })}
             >
               {jiuJitsuFormats[item].name}
             </button>
@@ -87,7 +92,7 @@ export default function JiuJitsuLibrary() {
                 type="button"
                 className={`btn-ghost min-h-11 px-2 text-sm ${level === item ? "border-accent/70 bg-accent-soft text-accent" : ""}`}
                 aria-pressed={level === item}
-                onClick={() => setLevel(item)}
+                onClick={() => update({ level: item })}
               >
                 {item === "All" ? "All levels" : item}
               </button>
@@ -101,7 +106,7 @@ export default function JiuJitsuLibrary() {
             <select
               className="input pr-10"
               value={category}
-              onChange={(event) => setCategory(jiuJitsuCategories.find((item) => item === event.target.value) ?? "All")}
+              onChange={(event) => update({ category: jiuJitsuCategories.find((item) => item === event.target.value) ?? "All" })}
             >
               <option value="All">All areas</option>
               {jiuJitsuCategories.map((item) => <option key={item}>{item}</option>)}
@@ -118,7 +123,7 @@ export default function JiuJitsuLibrary() {
             type="search"
             placeholder="Search techniques or positions…"
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => update({ search: event.target.value })}
           />
         </div>
       </section>
@@ -126,7 +131,7 @@ export default function JiuJitsuLibrary() {
       <section aria-labelledby="techniques-heading">
         <div className="mb-3 flex items-baseline justify-between gap-2">
           <h2 id="techniques-heading" className="font-display text-2xl">Techniques</h2>
-          <p role="status" className="text-xs text-muted">
+          <p className="text-xs text-muted">
             {techniques.length} {techniques.length === 1 ? "technique" : "techniques"}
           </p>
         </div>
@@ -153,11 +158,9 @@ export default function JiuJitsuLibrary() {
         ) : (
           <div className="card space-y-3 p-4">
             <p className="text-sm text-muted">No techniques match these filters.</p>
-            <button type="button" className="btn-ghost min-h-11" onClick={() => {
-              setSearch("");
-              setCategory("All");
-              setLevel("All");
-            }}>Clear filters</button>
+            <button type="button" className="btn-ghost min-h-11" onClick={() => update({ search: "", category: "All", level: "All" })}>
+              Clear filters
+            </button>
           </div>
         )}
       </section>
@@ -165,7 +168,7 @@ export default function JiuJitsuLibrary() {
       <p className="border-t border-border pt-4 text-xs leading-relaxed text-muted">
         Use the levels to choose what to practice and follow your academy’s promotion criteria. Drill with a willing partner under your instructor’s guidance.
         Tap early and release immediately on a tap. Check your event’s rules before competing.{" "}
-        <a className="font-semibold text-accent underline" href="https://ibjjf.com/books-videos">IBJJF rules</a>
+        <a className="font-semibold text-accent underline" href="https://ibjjf.com/books-videos" target="_blank" rel="noopener noreferrer">IBJJF rules</a>
       </p>
     </div>
   );

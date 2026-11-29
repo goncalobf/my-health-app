@@ -4,12 +4,15 @@ import { useEffect, useState } from "react";
 import { Sparkles, Utensils, Trash2, X, ChevronDown } from "lucide-react";
 import { api, apiGet, apiPatch, apiPost } from "@/lib/api";
 import type { CoachMealPayload } from "@/lib/coach";
-import CoachConversation from "@/components/CoachConversation";
+import CoachConversation, { type CoachTechnique } from "@/components/CoachConversation";
 import CoachInsightCard, { CoachInsightRow } from "@/components/CoachInsightCard";
 import PageHeader from "@/components/PageHeader";
 import NutritionPhaseCard from "@/components/NutritionPhaseCard";
 
-export default function CoachScreen({ initialQuestion }: { initialQuestion: string }) {
+export default function CoachScreen({ initialQuestion, technique }: {
+  initialQuestion: string;
+  technique: CoachTechnique | null;
+}) {
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [insights, setInsights] = useState<CoachInsightRow[]>([]);
   const [generating, setGenerating] = useState(false);
@@ -60,8 +63,8 @@ export default function CoachScreen({ initialQuestion }: { initialQuestion: stri
   const weekly = insights.find((insight) => insight.kind === "weekly");
   return (
     <div className="space-y-5">
-      <PageHeader title="AI Coach" description="Get black-belt-style jiu-jitsu coaching and guidance on training, recovery and nutrition." />
-      <CoachConversation initialQuestion={initialQuestion} />
+      <PageHeader title="AI Coach" description="Ask a question or review patterns in your Fitlog activity." />
+      <CoachConversation initialQuestion={initialQuestion} technique={technique} />
 
       <details className="card p-4">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-extrabold [&::-webkit-details-marker]:hidden">

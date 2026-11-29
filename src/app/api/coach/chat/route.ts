@@ -8,6 +8,7 @@ import { clearCoachChat, getCoachRevisions, saveCoachExchange, saveCoachMemoryNo
 import { formatCoachSnapshotAsMarkdown } from "@/lib/coach-snapshot-markdown";
 import { isCoachConfigured, structuredCoachResponse } from "@/lib/openai";
 import { requireAppUser } from "@/lib/app-user";
+import { jiuJitsuTechniqueBrief } from "@/lib/jiu-jitsu-curriculum";
 import { isRateLimited } from "@/lib/rate-limit";
 
 const privateHeaders = { "Cache-Control": "no-store" };
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
   if (isRateLimited(`coach-chat:${user.id}`, { max: 20, windowMs: 10 * 60 * 1000 })) {
     return Response.json({ error: "Too many requests. Try again shortly." }, { status: 429 });
   }
+  const techniqueBrief = jiuJitsuTechniqueBrief(body?.technique?.id, body?.technique?.format);
 
   try {
     const { chatRevision, memoryRevision } = await getCoachRevisions(user.id);
@@ -46,6 +48,7 @@ export async function POST(req: Request) {
       data: [
         formatCoachSnapshotAsMarkdown(snapshot),
         history.length ? `## Recent conversation\n${formatCoachConversation(history.reverse())}` : "",
+        techniqueBrief ? `## Jiu-jitsu library card\n${techniqueBrief}` : "",
         `## User question\n${formatCoachConversation([{ role: "user", content: message }])}`,
       ].filter(Boolean).join("\n\n"),
     }));

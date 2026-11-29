@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Play, Sparkles, X } from "lucide-react";
-import { jiuJitsuFormats, type JiuJitsuFormat, type JiuJitsuTechnique } from "@/lib/jiu-jitsu-curriculum";
+import { jiuJitsuDemonstration, type JiuJitsuFormat, type JiuJitsuTechnique } from "@/lib/jiu-jitsu-curriculum";
 
 export default function TechniqueCard({ technique, format }: {
   technique: JiuJitsuTechnique;
@@ -11,7 +11,7 @@ export default function TechniqueCard({ technique, format }: {
 }) {
   const [showVideo, setShowVideo] = useState(false);
   const demonstrationId = useId();
-  const demo = technique.demonstrations[format];
+  const demo = jiuJitsuDemonstration(technique, format);
 
   return (
     <details className="card group" onToggle={(event) => {
@@ -44,14 +44,17 @@ export default function TechniqueCard({ technique, format }: {
                 <>
                   <iframe
                     className="block aspect-video min-h-[200px] w-full rounded-xl bg-black"
-                    src={`https://www.youtube-nocookie.com/embed/${demo.videoId}${demo.startSeconds ? `?start=${demo.startSeconds}` : ""}`}
-                    title={`${technique.name} demonstration in ${jiuJitsuFormats[format].name}`}
+                    src={`https://www.youtube-nocookie.com/embed/${demo.videoId}?autoplay=1&playsinline=1${demo.startSeconds ? `&start=${demo.startSeconds}` : ""}`}
+                    title={`${technique.name} demonstration`}
                     referrerPolicy="strict-origin-when-cross-origin"
-                    allow="encrypted-media; picture-in-picture; fullscreen"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     allowFullScreen
                   />
                   <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs">
-                    <p className="text-muted">{demo.credit}</p>
+                    <p className="text-muted">
+                      {demo.credit}
+                      {demo.format !== format && " · Applies to Gi and No-Gi"}
+                    </p>
                     <a
                       className="inline-flex min-h-11 items-center gap-1 font-bold text-accent hover:underline"
                       href={`https://www.youtube.com/watch?v=${demo.videoId}${demo.startSeconds ? `&t=${demo.startSeconds}s` : ""}`}

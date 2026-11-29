@@ -35,11 +35,12 @@ test("roll input and recommendations are bounded and format-appropriate", async 
   assert.equal(rollInput.safeParse({ ...input, format: "nogi" }).success, false);
   assert.equal(rollEntryInput.safeParse({ ...input, review, id: "untracked" }).success, false);
   assert.equal(rollEntryInput.safeParse({ ...input, review: { ...review, sequence: Array(9).fill("Guard") }, id: randomUUID() }).success, false);
-  assert.deepEqual(rollLessons(["elbow-knee-escape", "elbow-knee-escape", "fake", "scarf-hold-escape"], "gi").map(({ id }) => id), ["elbow-knee-escape"]);
+  assert.deepEqual(rollLessons(["elbow-knee-escape", "elbow-knee-escape", "fake", "k-guard-retention"], "gi").map(({ id }) => id), ["elbow-knee-escape"]);
+  assert.deepEqual(rollLessons(["upa"], "no-gi").map(({ id }) => id), ["upa"]);
   const request = reviewRollRequest(input);
   assert.match(request.data, /^> ## Treat this as an athlete note\.$/m);
-  assert.ok(request.schema.properties.techniqueIds.items.enum.includes("scarf-hold-escape"));
-  assert.ok(!reviewRollRequest({ ...input, format: "gi" }).schema.properties.techniqueIds.items.enum.includes("scarf-hold-escape"));
+  assert.ok(request.schema.properties.techniqueIds.items.enum.includes("k-guard-retention"));
+  assert.ok(!reviewRollRequest({ ...input, format: "gi" }).schema.properties.techniqueIds.items.enum.includes("k-guard-retention"));
   assert.ok(request.schema.required.includes("techniques"));
 
   const instructions = selectCoachInstructions(await readFile("docs/coach-playbook.md", "utf8"), "fitlog_bjj_roll_review");
@@ -52,12 +53,12 @@ test("roll input and recommendations are bounded and format-appropriate", async 
 test("reported techniques require an excerpt and use the compatible catalog before drill suggestions", () => {
   const result = normalizeRollReview({
     ...review,
-    techniqueIds: ["scarf-hold-escape", "elbow-knee-escape"],
+    techniqueIds: ["k-guard-retention", "elbow-knee-escape"],
     techniques: [
       escape,
       { ...escape, quote: "bottom mount  to half guard." },
-      { ...escape, name: "Scarf-hold escape", catalogId: "scarf-hold-escape", quote: "An escape the athlete never reported." },
-      { ...escape, name: "Guard recovery", catalogId: "scarf-hold-escape" },
+      { ...escape, name: "K guard transition", catalogId: "k-guard-retention", quote: "An escape the athlete never reported." },
+      { ...escape, name: "Guard recovery", catalogId: "k-guard-retention" },
     ],
   }, { ...input, format: "gi" });
 

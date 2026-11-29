@@ -1,4 +1,4 @@
-import { jiuJitsuCoachQuestion } from "@/lib/jiu-jitsu-curriculum";
+import { findJiuJitsuTechnique, jiuJitsuCoachQuestion } from "@/lib/jiu-jitsu-curriculum";
 import CoachScreen from "./CoachScreen";
 
 export default async function CoachPage({ searchParams }: {
@@ -6,5 +6,12 @@ export default async function CoachPage({ searchParams }: {
 }) {
   const { format, technique } = await searchParams;
   const initialQuestion = jiuJitsuCoachQuestion(technique, format);
-  return <CoachScreen key={initialQuestion} initialQuestion={initialQuestion} />;
+  const card = findJiuJitsuTechnique(technique, format);
+  return (
+    <CoachScreen
+      key={initialQuestion}
+      initialQuestion={initialQuestion}
+      technique={card && typeof format === "string" ? { id: card.id, format } : null}
+    />
+  );
 }

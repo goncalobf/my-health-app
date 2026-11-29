@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { jiuJitsuFormats, jiuJitsuTechniques, type JiuJitsuFormat } from "./jiu-jitsu-curriculum";
+import { filterJiuJitsuTechniques, findJiuJitsuTechnique, jiuJitsuFormats, type JiuJitsuFormat } from "./jiu-jitsu-curriculum";
 
 export const rollNoteLimit = 2500;
 export const rollAudioLimit = 3 * 1024 * 1024;
@@ -52,7 +52,7 @@ export type RollEntry = z.infer<typeof rollEntryInput> & { dateLabel: string };
 
 export function rollLessons(ids: readonly string[], format: JiuJitsuFormat) {
   return [...new Set(ids)].flatMap((id) => {
-    const technique = jiuJitsuTechniques.find((item) => item.id === id && item.demonstrations[format]);
+    const technique = findJiuJitsuTechnique(id, format);
     return technique ? [technique] : [];
   });
 }
@@ -144,7 +144,7 @@ export function summarizeRollPractice(entries: readonly RollPracticeEntry[]) {
 export type RollPracticeSummary = ReturnType<typeof summarizeRollPractice>;
 
 export function reviewRollRequest(input: RollInput) {
-  const lessons = jiuJitsuTechniques.filter((technique) => technique.demonstrations[input.format]);
+  const lessons = filterJiuJitsuTechniques({ format: input.format });
   return {
     data: [
       `## Training context\n${jiuJitsuFormats[input.format].name} · ${input.level}`,

@@ -49,7 +49,12 @@ export type JiuJitsuTechnique = {
 } & (
   | { format: "gi"; demonstrations: { gi: JiuJitsuDemonstration; "no-gi"?: never } }
   | { format: "no-gi"; demonstrations: { gi?: never; "no-gi": JiuJitsuDemonstration } }
-  | { format: "both"; demonstrations: Record<JiuJitsuFormat, JiuJitsuDemonstration> }
+  | {
+    format: "both";
+    demonstrations:
+      | { gi: JiuJitsuDemonstration; "no-gi"?: JiuJitsuDemonstration }
+      | { gi?: JiuJitsuDemonstration; "no-gi": JiuJitsuDemonstration };
+  }
 );
 
 export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
@@ -164,7 +169,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
   {
     id: "knee-shield",
     name: "Knee-shield half guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "AdGAoMP-GiY", credit: "Brian Glick", startSeconds: 135 },
     },
@@ -179,7 +184,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
   {
     id: "butterfly-sweep",
     name: "Butterfly sweep",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "a2DCxDMZpE8", credit: "Brian Glick" },
     },
@@ -303,7 +308,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
   {
     id: "body-lock-pass",
     name: "Body-lock pass",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "cUCc-imWKn8", credit: "Tiger Muay Thai and MMA Training Camp, Phuket, Thailand" },
     },
@@ -487,7 +492,7 @@ export const jiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
   {
     id: "turtle-ride",
     name: "Turtle ride to back control",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "3TgVQ-rmS8w", credit: "Chewjitsu" },
     },
@@ -536,15 +541,80 @@ export function filterJiuJitsuTechniques({
   });
 }
 
+function isFormat(value: unknown): value is JiuJitsuFormat {
+  return value === "gi" || value === "no-gi";
+}
+
+export function findJiuJitsuTechnique(techniqueId: unknown, format: unknown) {
+  if (!isFormat(format)) return null;
+  return jiuJitsuTechniques.find((item) =>
+    item.id === techniqueId && (item.format === format || item.format === "both"),
+  ) ?? null;
+}
+
+// Techniques shared by both formats may have a single video; it stands in for the other format.
+export function jiuJitsuDemonstration(technique: JiuJitsuTechnique, format: JiuJitsuFormat) {
+  const own = technique.demonstrations[format];
+  if (own) return { ...own, format };
+  const other = format === "gi" ? "no-gi" : "gi";
+  const shared = technique.format === "both" ? technique.demonstrations[other] : undefined;
+  return shared ? { ...shared, format: other } : null;
+}
+
+export interface JiuJitsuFilters {
+  format: JiuJitsuFormat;
+  level: JiuJitsuLevel | "All";
+  category: JiuJitsuCategory | "All";
+  search: string;
+}
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+export function parseJiuJitsuFilters(params: SearchParams): JiuJitsuFilters {
+  const one = (key: string) => {
+    const value = params[key];
+    return typeof value === "string" ? value : "";
+  };
+  const format = one("format");
+  const level = one("level");
+  const category = one("area");
+  return {
+    format: isFormat(format) ? format : "gi",
+    level: (Object.keys(jiuJitsuLevels) as JiuJitsuLevel[]).find((item) => item === level) ?? "All",
+    category: jiuJitsuCategories.find((item) => item === category) ?? "All",
+    search: one("q").slice(0, 80),
+  };
+}
+
+export function jiuJitsuFilterQuery({ format, level, category, search }: JiuJitsuFilters) {
+  const params = new URLSearchParams();
+  if (format !== "gi") params.set("format", format);
+  if (level !== "All") params.set("level", level);
+  if (category !== "All") params.set("area", category);
+  if (search) params.set("q", search);
+  const query = params.toString();
+  return query ? `?${query}` : "";
+}
+
 export function jiuJitsuCoachQuestion(techniqueId: unknown, format: unknown) {
-  if (format !== "gi" && format !== "no-gi") return "";
+  if (!isFormat(format)) return "";
   const formatName = jiuJitsuFormats[format].name;
   if (techniqueId === undefined) return `Help me choose a ${formatName} jiu-jitsu skill to work on based on my experience.`;
 
-  const technique = jiuJitsuTechniques.find((item) =>
-    item.id === techniqueId && (item.format === format || item.format === "both"),
-  );
+  const technique = findJiuJitsuTechnique(techniqueId, format);
   return technique
     ? `How should I practice ${technique.name.toLowerCase()} in ${formatName} at the ${technique.level.toLowerCase()} level?`
     : "";
+}
+
+export function jiuJitsuTechniqueBrief(techniqueId: unknown, format: unknown) {
+  const technique = findJiuJitsuTechnique(techniqueId, format);
+  if (!technique || !isFormat(format)) return null;
+  return [
+    `**${technique.name}** (${jiuJitsuFormats[format].name}, ${technique.level}, ${technique.category}; ${technique.position})`,
+    ...technique.cues.map((cue) => `- Cue: ${cue}`),
+    `- Rolling example: ${technique.example}`,
+    `- Partner drill: ${technique.drill}`,
+    `- Mastery checkpoint: ${technique.checkpoint}`,
+  ].join("\n");
 }

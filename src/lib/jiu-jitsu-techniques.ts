@@ -7,7 +7,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Solo mat movement",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "4U_rPXRocg4", credit: "The Ageless Warrior Lab" },
     },
@@ -22,7 +22,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Seated stance recovery",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "WVmPijtk9sw", credit: "Alliance Jiu Jitsu SJC - Irmãos Lisboa", startSeconds: 24 },
     },
@@ -37,9 +37,9 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Solo mat movement",
-    format: "gi",
+    format: "both",
     demonstrations: {
-      gi: { videoId: "O41AI-pSHj0", credit: "Manual do Jiu-Jitsu", startSeconds: 74 },
+      gi: { videoId: "E3a02o1RSjU", credit: "Black Belt Bento" },
     },
     cues: ["Practice close to the mat with your instructor and keep your head clear of the floor.", "Roll through your back and use the arms to share the landing in the manner your instructor shows."],
     example: "When a partner tips you in a slow sweep drill, you can receive the landing before resetting.",
@@ -52,7 +52,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Standing footwork",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "S9Y6y5P82AQ", credit: "FloWrestling" },
     },
@@ -67,7 +67,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Standing defense drill",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "QMVavyxjlNU", credit: "Cary Kolat" },
     },
@@ -112,7 +112,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Guard",
     position: "Bottom closed guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "x_EFpu23jXw", credit: "Gordon Ryan", startSeconds: 95 },
     },
@@ -142,7 +142,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Guard",
     position: "Seated butterfly guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "9M0XeJN9dX4", credit: "The B-Team", startSeconds: 24 },
     },
@@ -202,7 +202,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Top control",
     position: "Top mount",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "Wy6Si0FuQaU", credit: "Roger Gracie TV", startSeconds: 690 },
     },
@@ -217,7 +217,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Top control",
     position: "Top side control",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "DVEMxS9rnZY", credit: "Roger Gracie TV" },
     },
@@ -232,7 +232,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Top control",
     position: "Top knee-on-belly",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "UXp_bP9pP5A", credit: "Stephan Kesting" },
     },
@@ -247,7 +247,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Escapes & defense",
     position: "Bottom mount",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "RiIBK-moBdE", credit: "Bernardo Faria BJJ Fanatics" },
     },
@@ -262,7 +262,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Escapes & defense",
     position: "Bottom side control",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "pAaQ-PSIfuw", credit: "Marcelo Garcia Jiu-Jitsu" },
     },
@@ -277,7 +277,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Escapes & defense",
     position: "Bottom knee-on-belly",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "-Ivo9MAPUVo", credit: "BJJ Fanatics" },
     },
@@ -292,7 +292,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Escapes & defense",
     position: "Bottom turtle",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "61unSJ7vu4I", credit: "Absolute MMA St Kilda - Melbourne", startSeconds: 286 },
     },
@@ -307,7 +307,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Beginner",
     category: "Movement & standing",
     position: "Solo mat movement",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "SISaUno7KTM", credit: "Judo4MMA" },
     },
@@ -352,7 +352,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Guard",
     position: "Bottom half guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "RIgUKOOI1sA", credit: "BJJ Fanatics" },
     },
@@ -367,7 +367,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Escapes & defense",
     position: "Flat bottom half guard",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "-S230cttiTk", credit: "Stephan Kesting" },
     },
@@ -397,7 +397,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Guard",
     position: "Bottom half guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "jRGAYd6UngU", credit: "Tom DeBlass " },
     },
@@ -427,7 +427,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Sweeps",
     position: "Bottom half butterfly",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "QRJNaUYrEqo", credit: "Stephan Kesting" },
     },
@@ -442,7 +442,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Sweeps",
     position: "Bottom half guard",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "Jnc2siD9cak", credit: "Ritchie Yip" },
     },
@@ -577,7 +577,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Top control",
     position: "Top side control",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "AQ7tvTlW_aQ", credit: "stuartcooperfilms", startSeconds: 24 },
     },
@@ -667,7 +667,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Escapes & defense",
     position: "Bottom north-south",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "KG916GxW-88", credit: "Absolute MMA St Kilda - Melbourne" },
     },
@@ -682,7 +682,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Escapes & defense",
     position: "Bottom side control",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "MYvNnqRKLuA", credit: "Clark Gracie Allegiance Jiu Jitsu" },
     },
@@ -697,7 +697,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Top control",
     position: "Top knee-on-belly",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "I-4771NfsUA", credit: "BJJ Fanatics" },
     },
@@ -712,7 +712,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Sweeps",
     position: "Bottom closed guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "sNC8ZNMcLIM", credit: "Mads H. BJJ" },
     },
@@ -817,7 +817,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Passing",
     position: "Standing open guard passing",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "vLdSrrXLcXI", credit: "Focused Fight Team" },
     },
@@ -832,7 +832,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Top control",
     position: "Top side control",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "lBAUymMNqVs", credit: "Great Grappling" },
     },
@@ -847,7 +847,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Escapes & defense",
     position: "Bottom front headlock position",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "PY0if7dk8Xg", credit: "Pearson Brazilian Jiu-Jitsu" },
     },
@@ -862,7 +862,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Escapes & defense",
     position: "Bottom kesa gatame",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "Ov57gLAu1z8", credit: "RVV BJJ", startSeconds: 177 },
     },
@@ -877,7 +877,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Sweeps",
     position: "Bottom single-leg X",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "hMChOoKMRfA", credit: "Absolute MMA St Kilda - Melbourne", startSeconds: 528 },
     },
@@ -922,7 +922,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Intermediate",
     category: "Top control",
     position: "Top leg ride",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "zmdJMYmLNt0", credit: "BJJ Fanatics", startSeconds: 36 },
     },
@@ -937,7 +937,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Advanced",
     category: "Escapes & defense",
     position: "Bottom half guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "rja-2KKDGb0", credit: "Absolute MMA St Kilda - Melbourne", startSeconds: 107 },
     },
@@ -1072,7 +1072,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Advanced",
     category: "Escapes & defense",
     position: "Bottom turtle transition",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "zgvlMKLWxAI", credit: "BJJ Fanatics" },
     },
@@ -1132,7 +1132,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Advanced",
     category: "Sweeps",
     position: "Bottom deep half guard",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "u84CBOPxvyg", credit: "Revolution BJJ" },
     },
@@ -1147,7 +1147,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Advanced",
     category: "Escapes & defense",
     position: "Bottom back control",
-    format: "no-gi",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "-2ei5smf_SA", credit: "Matt Arroyo Jiu Jitsu ", startSeconds: 395 },
     },
@@ -1161,8 +1161,8 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     name: "Kipping escape from mount",
     level: "Advanced",
     category: "Escapes & defense",
-    position: "Bottom No-Gi mount",
-    format: "no-gi",
+    position: "Bottom mount",
+    format: "both",
     demonstrations: {
       "no-gi": { videoId: "zZvC5BVY0ms", credit: "Brian Glick" },
     },
@@ -1252,7 +1252,7 @@ export const additionalJiuJitsuTechniques: readonly JiuJitsuTechnique[] = [
     level: "Advanced",
     category: "Guard",
     position: "Bottom supine guard",
-    format: "gi",
+    format: "both",
     demonstrations: {
       gi: { videoId: "cdV5cRGYsyA", credit: "Jordan Teaches Jiujitsu", startSeconds: 114 },
     },

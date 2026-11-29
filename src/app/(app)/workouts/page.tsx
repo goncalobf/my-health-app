@@ -122,16 +122,13 @@ export default function WorkoutsPage() {
       <div className="grid items-start gap-5 min-[1060px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-5">
           <WorkoutDayCard />
-          <Link href="/workouts/jiu-jitsu" className="card surface-link flex items-center gap-3 p-4">
-            <span className="icon-frame"><BookOpen size={18} aria-hidden="true" /></span>
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-extrabold">Jiu-jitsu</p>
-              <p className="mt-0.5 text-xs text-muted">Gi and No-Gi techniques by level</p>
-            </div>
-            <ChevronRight size={17} aria-hidden="true" className="shrink-0 text-muted" />
-          </Link>
           <section aria-labelledby="activities-heading">
-            <h2 id="activities-heading" className="section-title">Start or log an activity</h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 id="activities-heading" className="section-title mb-0">Start or log an activity</h2>
+              <Link href="/workouts/jiu-jitsu" className="inline-flex min-h-10 items-center gap-1.5 text-xs font-extrabold text-accent hover:underline">
+                <BookOpen size={15} aria-hidden="true" /> Jiu-jitsu library
+              </Link>
+            </div>
             <div className="grid grid-cols-2 gap-2 min-[375px]:gap-3">
               <button onClick={() => startSession()} disabled={starting} className="card surface-link flex min-w-0 flex-col items-start gap-2 p-3 text-left text-sm font-bold disabled:opacity-50">
                 <span className="icon-frame"><Zap size={18} aria-hidden="true" /></span>

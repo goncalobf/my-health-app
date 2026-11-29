@@ -6,8 +6,12 @@ import { api, apiDelete, apiPost } from "@/lib/api";
 import { COACH_QUESTION_LIMIT, readCoachReply, type CoachMessage } from "@/lib/coach-chat";
 
 type Conversation = { configured: boolean; messages: CoachMessage[] };
+export type CoachTechnique = { id: string; format: string };
 
-export default function CoachConversation({ initialQuestion }: { initialQuestion: string }) {
+export default function CoachConversation({ initialQuestion, technique }: {
+  initialQuestion: string;
+  technique: CoachTechnique | null;
+}) {
   const [conversation, setConversation] = useState<Conversation | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [draft, setDraft] = useState(initialQuestion);
@@ -17,6 +21,7 @@ export default function CoachConversation({ initialQuestion }: { initialQuestion
   const inFlight = useRef(false);
   const log = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
+  const libraryCard = useRef(technique);
 
   const load = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -46,7 +51,11 @@ export default function CoachConversation({ initialQuestion }: { initialQuestion
     setPending(question);
     setError("");
     try {
-      const reply = await apiPost<{ messages: CoachMessage[] }>("/api/coach/chat", { message: question });
+      const reply = await apiPost<{ messages: CoachMessage[] }>("/api/coach/chat", { message: question, technique: libraryCard.current });
+      if (libraryCard.current) {
+        libraryCard.current = null;
+        window.history.replaceState(null, "", window.location.pathname);
+      }
       setConversation((current) => current && {
         ...current, messages: [...current.messages, ...reply.messages].slice(-30),
       });
@@ -133,7 +142,7 @@ export default function CoachConversation({ initialQuestion }: { initialQuestion
                 ref={composer}
                 aria-label="Ask Coach"
                 className="input min-w-0 flex-1 resize-y"
-                rows={2}
+                rows={initialQuestion ? 3 : 2}
                 value={pending ? "" : draft}
                 readOnly={busy}
                 onChange={(event) => setDraft(event.target.value)}
