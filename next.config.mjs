@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   outputFileTracingIncludes: {
     "/api/coach/*": ["./docs/coach-playbook.md"],
+    "/api/jiu-jitsu/journal/review": ["./docs/coach-playbook.md"],
   },
   images: {
     remotePatterns: [

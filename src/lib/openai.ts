@@ -1,7 +1,17 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const COACH_MODEL = process.env.OPENAI_MODEL || "gpt-5-mini";
+const defaultCoachModel = "gpt-6.1-terra";
+
+export function resolveCoachModel(configuredModel?: string) {
+  const model = configuredModel?.trim();
+  if (!model || model === "gpt-5-mini" || model === "gpt-5-mini-2025-08-07") {
+    return defaultCoachModel;
+  }
+  return model;
+}
+
+export const COACH_MODEL = resolveCoachModel(process.env.OPENAI_MODEL);
 
 export function isCoachConfigured() {
   return !!process.env.OPENAI_API_KEY;

@@ -1,3 +1,4 @@
+import type { RollInput, RollReview } from "@/lib/jiu-jitsu-journal";
 import type { JiuJitsuEffort } from "@/lib/jiu-jitsu";
 import type {
   EquipmentProfile,
@@ -526,6 +527,23 @@ export const activitySessions = pgTable("activity_sessions", {
   garminActivityId: text("garmin_activity_id"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+export const jiuJitsuRollEntries = pgTable(
+  "jiu_jitsu_roll_entries",
+  {
+    id: uuid("id").notNull(),
+    userId: integer("user_id").notNull().references(() => appUsers.id, { onDelete: "cascade" }),
+    format: text("format").$type<RollInput["format"]>().notNull(),
+    level: text("level").$type<RollInput["level"]>().notNull(),
+    notes: text("notes").notNull(),
+    review: jsonb("review").$type<RollReview>().notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.id] }),
+    index("jiu_jitsu_roll_entries_history_idx").on(table.userId, table.createdAt, table.id),
+  ],
+);
 
 // Per-interval data for interval run sessions.
 export const activityIntervals = pgTable("activity_intervals", {

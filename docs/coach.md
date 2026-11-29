@@ -1,8 +1,10 @@
 # AI Coach architecture
 
-Each request calls the OpenAI Responses API (`gpt-5-mini` by default,
-`OPENAI_MODEL` overrides). [The coach playbook](coach-playbook.md) defines
-coaching behavior. A request receives the opening guidance, the topics named
+Each request calls the OpenAI Responses API with `gpt-6.1-terra` by default.
+`OPENAI_MODEL` selects a different model. The legacy values `gpt-5-mini` and
+`gpt-5-mini-2025-08-07` resolve to `gpt-6.1-terra`.
+[The coach playbook](coach-playbook.md) defines coaching behavior. A request
+receives the opening guidance, the topics named
 by its task’s `<!-- Include: ... -->` line, and that task’s instructions. This
 keeps specialized requests from carrying unrelated coaching rules.
 

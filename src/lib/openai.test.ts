@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { selectCoachInstructions, structuredCoachResponse } from "./openai";
+import { COACH_MODEL, resolveCoachModel, selectCoachInstructions, structuredCoachResponse } from "./openai";
 
 const args = {
   name: "fitlog_coach_daily",
@@ -22,6 +22,15 @@ function jsonResponse(body: unknown) {
   });
 }
 
+test("Coach defaults to Terra and migrates legacy GPT-5 mini settings", () => {
+  assert.equal(resolveCoachModel(), "gpt-6.1-terra");
+  assert.equal(resolveCoachModel(" "), "gpt-6.1-terra");
+  assert.equal(resolveCoachModel("gpt-5-mini"), "gpt-6.1-terra");
+  assert.equal(resolveCoachModel("gpt-5-mini-2025-08-07"), "gpt-6.1-terra");
+  assert.equal(resolveCoachModel("gpt-6.1-terra"), "gpt-6.1-terra");
+  assert.equal(resolveCoachModel(" gpt-6-luna "), "gpt-6-luna");
+});
+
 test("structured coach retries token-limited responses with a larger allowance", async () => {
   const originalFetch = globalThis.fetch;
   const originalKey = process.env.OPENAI_API_KEY;
@@ -30,6 +39,7 @@ test("structured coach retries token-limited responses with a larger allowance",
   process.env.OPENAI_API_KEY = "test-key";
   globalThis.fetch = (async (_input, init) => {
     const request = JSON.parse(String(init?.body)) as {
+      model: string;
       max_output_tokens: number;
       instructions: string;
       input: string;
@@ -40,6 +50,7 @@ test("structured coach retries token-limited responses with a larger allowance",
     assert.match(request.instructions, /## Sleep and recovery/);
     assert.doesNotMatch(request.instructions, /Response tasks|Brazilian jiu-jitsu coaching|Suggest two to four realistic meals/);
     assert.equal(request.input, args.data);
+    assert.equal(request.model, COACH_MODEL);
     assert.equal(request.store, false);
     tokenLimits.push(request.max_output_tokens);
     calls++;

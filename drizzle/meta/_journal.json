@@ -218,6 +218,13 @@
       "when": 1795791450860,
       "tag": "0030_garmin_sync_and_coach_revisions",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795973038467,
+      "tag": "0031_jiu_jitsu_roll_journal",
+      "breakpoints": true
     }
   ]
 }
