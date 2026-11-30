@@ -20,18 +20,18 @@ export async function PUT(req: Request) {
   }
 
   const plan = await getWorkoutDay(user.id, day);
-  const { routineId, jiuJitsu } = parsed.data;
+  const { routineId } = parsed.data;
   if (routineId !== null && !plan.routines.some((routine) => routine.id === routineId)) {
     return Response.json({ error: "Routine not found." }, { status: 404 });
   }
 
-  const selection = { routineId, jiuJitsu };
+  const selection = { routineId, gymChosen: true };
   const [choice] = await db.insert(workoutDayChoices)
     .values({ userId: user.id, day, ...selection })
     .onConflictDoUpdate({
       target: [workoutDayChoices.userId, workoutDayChoices.day],
       set: selection,
     })
-    .returning({ routineId: workoutDayChoices.routineId, jiuJitsu: workoutDayChoices.jiuJitsu });
+    .returning({ routineId: workoutDayChoices.routineId });
   return Response.json({ ...plan, choice });
 }

@@ -414,7 +414,7 @@ export async function getCoachSnapshot({
     })),
     workouts,
     schedule,
-    todayTraining: todayChoice
+    todayTraining: todayChoice?.gymChosen
       ? todayChoice.routineName ?? (todayChoice.jiuJitsu ? "No gym workout" : "Rest & recovery")
       : null,
     todayJiuJitsuPlanned: todayChoice?.jiuJitsu ?? false,

@@ -208,7 +208,7 @@ test("training suggestions receive dated sleep evidence alongside gym and jiu-ji
   const day = "2026-08-31";
   const routine = { id: 1, name: "Full body" };
   const markdown = formatTrainingSuggestionContext({
-    day, routines: [routine], choice: { routineId: 1, jiuJitsu: true },
+    day, routines: [routine], choice: { routineId: 1 }, jiuJitsuPlanned: true,
     defaultRoutineId: null, activeSessionId: null, completedToday: false,
   }, {
     routines: [{ ...routine, muscles: ["Quads"] }], work: [], activities: [],

@@ -278,6 +278,8 @@ export const workoutDayChoices = pgTable(
       .references(() => appUsers.id, { onDelete: "cascade" }),
     day: date("day").notNull(),
     jiuJitsu: boolean("jiu_jitsu").notNull().default(false),
+    // False when only the jiu-jitsu plan was set and no gym choice has been made yet.
+    gymChosen: boolean("gym_chosen").notNull().default(true),
     // A null routine means no gym workout for the day.
     routineId: integer("routine_id").references(() => routines.id, {
       onDelete: "set null",

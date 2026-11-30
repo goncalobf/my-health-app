@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useState } from "react";
 import { ChevronDown, Play, Sparkles } from "lucide-react";
-import LogPastActivityModal from "./LogPastActivityModal";
-import { JIU_JITSU } from "@/lib/jiu-jitsu";
 import { apiGet, apiPost, apiPut } from "@/lib/api";
 import { formatDate, shiftISODate } from "@/lib/utils";
 import type { TrainingSuggestion, WorkoutDay } from "@/lib/workout-day";
@@ -20,8 +18,6 @@ export default function WorkoutDayCard() {
   const fieldId = useId();
   const [plan, setPlan] = useState<WorkoutDay | null>(null);
   const [selection, setSelection] = useState("");
-  const [jiuJitsu, setJiuJitsu] = useState(false);
-  const [loggingJiuJitsu, setLoggingJiuJitsu] = useState(false);
   const [suggestion, setSuggestion] = useState<TrainingSuggestion | null>(null);
   const [pending, setPending] = useState<"save" | "coach" | "start" | null>(null);
   const [error, setError] = useState("");
@@ -32,7 +28,6 @@ export default function WorkoutDayCard() {
       const next = await apiGet<WorkoutDay>("/api/workout-day");
       setPlan(next);
       setSelection(selectionValue(next));
-      setJiuJitsu(next.choice?.jiuJitsu ?? false);
     } catch {
       setError("Could not load today’s training.");
     }
@@ -48,7 +43,6 @@ export default function WorkoutDayCard() {
       const next = await apiPut<WorkoutDay>("/api/workout-day", {
         day: plan.day,
         routineId: selection === "rest" ? null : Number(selection),
-        jiuJitsu,
       });
       setPlan(next);
       setSuggestion(null);
@@ -89,7 +83,7 @@ export default function WorkoutDayCard() {
     }
   }
 
-  const savedChoice = !!plan?.choice && selection === selectionValue(plan) && jiuJitsu === plan.choice.jiuJitsu;
+  const savedChoice = !!plan?.choice && selection === selectionValue(plan);
 
   return (
     <section className="card space-y-3 border-t-accent/65 p-4 min-[360px]:p-5" aria-labelledby={`${fieldId}-title`}>
@@ -121,7 +115,7 @@ export default function WorkoutDayCard() {
               {plan.routines.map((routine) => (
                 <option key={routine.id} value={routine.id}>{routine.name}</option>
               ))}
-              <option value="rest">{jiuJitsu ? "No gym workout" : "Rest & recovery"}</option>
+              <option value="rest">{plan.jiuJitsuPlanned ? "No gym workout" : "Rest & recovery"}</option>
             </select>
             <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" />
           </div>
@@ -131,19 +125,11 @@ export default function WorkoutDayCard() {
           {!plan.choice && plan.defaultRoutineId !== null && (
             <p className="text-xs text-muted">Your weekly default is selected. You can change it for today.</p>
           )}
-          <label className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3 py-2 text-sm">
-            <input
-              type="checkbox"
-              checked={jiuJitsu}
-              disabled={pending !== null}
-              onChange={(event) => {
-                setJiuJitsu(event.target.checked);
-                if (event.target.checked && !selection) setSelection("rest");
-              }}
-              className="h-5 w-5 accent-accent"
-            />
-            <span>Jiu-jitsu today</span>
-          </label>
+          {plan.jiuJitsuPlanned && (
+            <p className="text-xs text-muted">
+              Jiu-jitsu is planned today. Coach takes it into account. <Link className="text-accent underline" href="/jiu-jitsu">Change</Link>
+            </p>
+          )}
           {!savedChoice ? (
             <button className="btn-primary min-h-11 w-full" onClick={saveChoice} disabled={!selection || pending !== null}>
               {pending === "save" ? "Saving…" : "Save today’s choice"}
@@ -159,16 +145,6 @@ export default function WorkoutDayCard() {
                 <Sparkles size={17} /> {pending === "coach" ? "Thinking…" : "Ask Coach what’s next"}
               </button>
             </div>
-          )}
-          <button
-            className="btn-ghost min-h-11 w-full"
-            onClick={() => setLoggingJiuJitsu(true)}
-            disabled={pending !== null}
-          >
-            Log jiu-jitsu
-          </button>
-          {loggingJiuJitsu && (
-            <LogPastActivityModal initialType={JIU_JITSU} onClose={() => setLoggingJiuJitsu(false)} />
           )}
           {savedChoice && suggestion && (
             <div className="space-y-2 border-t border-border pt-3" aria-live="polite">

@@ -3,7 +3,11 @@ import { z } from "zod";
 export const workoutDayUpdate = z.object({
   day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   routineId: z.number().int().positive().max(2147483647).nullable(),
-  jiuJitsu: z.boolean().optional(),
+}).strict();
+
+export const jiuJitsuDayUpdate = z.object({
+  day: workoutDayUpdate.shape.day,
+  planned: z.boolean(),
 }).strict();
 
 export const trainingSuggestion = z.object({
@@ -18,7 +22,8 @@ export type TrainingSuggestion = z.infer<typeof trainingSuggestion>;
 export interface WorkoutDay {
   day: string;
   routines: { id: number; name: string }[];
-  choice: { routineId: number | null; jiuJitsu: boolean } | null;
+  choice: { routineId: number | null } | null;
+  jiuJitsuPlanned: boolean;
   defaultRoutineId: number | null;
   activeSessionId: number | null;
   completedToday: boolean;

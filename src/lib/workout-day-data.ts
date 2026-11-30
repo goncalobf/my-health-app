@@ -25,6 +25,7 @@ export async function getWorkoutDayChoice(userId: number, day: string) {
       routineId: available.id,
       routineName: available.name,
       jiuJitsu: workoutDayChoices.jiuJitsu,
+      gymChosen: workoutDayChoices.gymChosen,
     })
     .from(workoutDayChoices)
     .leftJoin(available, eq(available.id, workoutDayChoices.routineId))
@@ -59,7 +60,8 @@ export async function getWorkoutDay(userId: number, day: string): Promise<Workou
   return {
     day,
     routines: available.map(({ id, name }) => ({ id, name })),
-    choice: choice ? { routineId: choice.routineId, jiuJitsu: choice.jiuJitsu } : null,
+    choice: choice?.gymChosen ? { routineId: choice.routineId } : null,
+    jiuJitsuPlanned: choice?.jiuJitsu ?? false,
     defaultRoutineId: available.find((r) => r.id === scheduled?.routineId)?.id ?? null,
     activeSessionId: latest?.finishedAt === null ? latest.id : null,
     completedToday: !!completed,

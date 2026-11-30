@@ -3,7 +3,7 @@ import { and, desc, eq, gte } from "drizzle-orm";
 import { BookOpen, ChevronRight, Mic, Sparkles } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import { db } from "@/db";
-import { activitySessions } from "@/db/schema";
+import { activitySessions, workoutDayChoices } from "@/db/schema";
 import { requireAppUser } from "@/lib/app-user";
 import {
   formatMatTime,
@@ -15,6 +15,7 @@ import {
 import { jiuJitsuTechniques } from "@/lib/jiu-jitsu-curriculum";
 import { dateISOInTimeZone, formatDate, todayISO } from "@/lib/utils";
 import LogJiuJitsuButton from "./LogJiuJitsuButton";
+import TrainingTodayToggle from "./TrainingTodayToggle";
 
 export default async function JiuJitsuPage() {
   const user = await requireAppUser();
@@ -26,11 +27,13 @@ export default async function JiuJitsuPage() {
     effort: activitySessions.effort,
   };
   const mine = and(eq(activitySessions.userId, user.id), eq(activitySessions.type, JIU_JITSU));
-  const [windowRows, recent] = await Promise.all([
+  const [windowRows, recent, [todayPlan]] = await Promise.all([
     db.select(fields).from(activitySessions)
       .where(and(mine, gte(activitySessions.startedAt, jiuJitsuSummaryStart(today)))),
     db.select(fields).from(activitySessions)
       .where(mine).orderBy(desc(activitySessions.startedAt), desc(activitySessions.id)).limit(5),
+    db.select({ planned: workoutDayChoices.jiuJitsu }).from(workoutDayChoices)
+      .where(and(eq(workoutDayChoices.userId, user.id), eq(workoutDayChoices.day, today))),
   ]);
   const summary = summarizeJiuJitsuSessions(windowRows, today);
   const dayLabel = (startedAt: Date) => {
@@ -50,6 +53,7 @@ export default async function JiuJitsuPage() {
 
       <div className="grid items-start gap-5 min-[1060px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-5">
+          <TrainingTodayToggle day={today} initialPlanned={todayPlan?.planned ?? false} />
           <section aria-labelledby="mat-summary-heading" className="card p-4">
             <h2 id="mat-summary-heading" className="label mb-3">Last {jiuJitsuSummaryDays} days</h2>
             <dl className="grid grid-cols-3 gap-2 text-center">

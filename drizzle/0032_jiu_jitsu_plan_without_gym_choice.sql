@@ -1,0 +1,1 @@
+ALTER TABLE "workout_day_choices" ADD COLUMN "gym_chosen" boolean DEFAULT true NOT NULL;

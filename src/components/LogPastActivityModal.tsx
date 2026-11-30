@@ -87,7 +87,7 @@ export default function LogPastActivityModal({ onClose, initialType }: {
             <>
               <p className="label mb-2">Type</p>
               <div className="mb-4 grid grid-cols-2 gap-2">
-                {TYPES.map(({ type: t, label, Icon }) => (
+                {TYPES.filter(({ type: t }) => t !== JIU_JITSU).map(({ type: t, label, Icon }) => (
                   <button
                     key={t}
                     onClick={() => setType(t)}

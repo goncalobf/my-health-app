@@ -225,6 +225,13 @@
       "when": 1795973038467,
       "tag": "0031_jiu_jitsu_roll_journal",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1795997487421,
+      "tag": "0032_jiu_jitsu_plan_without_gym_choice",
+      "breakpoints": true
     }
   ]
 }

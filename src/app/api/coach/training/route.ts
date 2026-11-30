@@ -45,8 +45,7 @@ export async function POST(req: Request) {
     if (
       parsed.data.day !== day ||
       !plan.choice ||
-      parsed.data.routineId !== plan.choice.routineId ||
-      (parsed.data.jiuJitsu !== undefined && parsed.data.jiuJitsu !== plan.choice.jiuJitsu)
+      parsed.data.routineId !== plan.choice.routineId
     ) {
       return Response.json({ error: "Today’s choice has changed. Refresh and try again." }, { status: 409 });
     }

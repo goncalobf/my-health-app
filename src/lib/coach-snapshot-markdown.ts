@@ -422,8 +422,8 @@ export function formatTrainingSuggestionContext(
   return [
     "## Today's choice",
     `- Date: ${plan.day}`,
-    `- Gym: ${selected ? cell(selected.name) + " (#" + selected.id + ")" : plan.choice?.jiuJitsu ? "No gym workout" : "Rest"}`,
-    `- Jiu-jitsu planned for today: ${plan.choice?.jiuJitsu ? "yes" : "none marked"}`,
+    `- Gym: ${selected ? cell(selected.name) + " (#" + selected.id + ")" : plan.jiuJitsuPlanned ? "No gym workout" : "Rest"}`,
+    `- Jiu-jitsu planned for today: ${plan.jiuJitsuPlanned ? "yes" : "none marked"}`,
     `- Deload active: ${context.isDeload ? "yes" : "no"}`,
     checkin
       ? `- Recovery check-in (${checkin.day}): poor sleep ${checkin.sleepPoor}, low appetite ${checkin.appetiteLow}, joint pain ${checkin.jointPain}`
