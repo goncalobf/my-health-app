@@ -6,7 +6,7 @@ import { readRecentRollPractice, readRollEntries } from "@/lib/jiu-jitsu-journal
 import { formatDate, dateISOInTimeZone } from "@/lib/utils";
 import RollJournal from "./RollJournal";
 
-const journalPath = "/workouts/jiu-jitsu/journal";
+const journalPath = "/jiu-jitsu/journal";
 
 export default async function RollJournalPage({ searchParams }: {
   searchParams: Promise<{ format?: string | string[]; level?: string | string[]; page?: string | string[] }>;
@@ -36,7 +36,7 @@ export default async function RollJournalPage({ searchParams }: {
     <>
       <PageHeader
         title="Roll journal"
-        back="/workouts/jiu-jitsu"
+        back="/jiu-jitsu"
         description="Talk through a practice roll, see the positions you went through, and pick one thing to drill next."
       />
       <RollJournal page={page} initialFormat={initialFormat} initialLevel={initialLevel} entries={entries} practice={practice} />

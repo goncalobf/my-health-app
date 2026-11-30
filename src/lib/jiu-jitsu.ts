@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { startOfAppDay } from "./utils";
+import { dateISOInTimeZone, shiftISODate, startOfAppDay } from "./utils";
 
 export const JIU_JITSU = "jiu_jitsu";
 export const jiuJitsuEfforts = ["easy", "moderate", "hard"] as const;
@@ -21,4 +21,33 @@ export function dateJiuJitsuLog(day: string, durationSeconds: number | null, now
     startedAt: new Date(Math.max(dayStart, finished - (durationSeconds ?? 0) * 1000)),
     finishedAt: new Date(finished),
   };
+}
+
+export const jiuJitsuSummaryDays = 30;
+
+export function jiuJitsuSummaryStart(today: string) {
+  return startOfAppDay(shiftISODate(today, 1 - jiuJitsuSummaryDays));
+}
+
+export function summarizeJiuJitsuSessions(
+  sessions: readonly { startedAt: Date; durationSeconds: number | null }[],
+  today: string,
+) {
+  const from = shiftISODate(today, 1 - jiuJitsuSummaryDays);
+  const recent = sessions.filter(({ startedAt }) => {
+    const day = dateISOInTimeZone(startedAt);
+    return day >= from && day <= today;
+  });
+  return {
+    sessions: recent.length,
+    matSeconds: recent.reduce((total, { durationSeconds }) => total + (durationSeconds ?? 0), 0),
+    untimed: recent.filter(({ durationSeconds }) => durationSeconds == null).length,
+  };
+}
+
+export function formatMatTime(seconds: number) {
+  const minutes = Math.round(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  if (!hours) return `${minutes} min`;
+  return minutes % 60 ? `${hours}h ${minutes % 60}m` : `${hours}h`;
 }

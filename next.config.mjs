@@ -12,6 +12,12 @@ const nextConfig = {
       { protocol: "https", hostname: "raw.githubusercontent.com" },
     ],
   },
+  async redirects() {
+    return [
+      { source: "/workouts/jiu-jitsu", destination: "/jiu-jitsu/library", permanent: false },
+      { source: "/workouts/jiu-jitsu/journal", destination: "/jiu-jitsu/journal", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

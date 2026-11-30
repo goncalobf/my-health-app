@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Apple, ChartNoAxesCombined, Dumbbell, House, Settings, Sparkles, Users } from "lucide-react";
+import { Apple, ChartNoAxesCombined, Dumbbell, House, Settings, Sparkles, Swords, Users } from "lucide-react";
 import BrandMark from "./BrandMark";
 
 const primary = [
   { href: "/", label: "Home", icon: House },
   { href: "/workouts", label: "Workouts", icon: Dumbbell },
+  { href: "/jiu-jitsu", label: "Jiu-jitsu", icon: Swords },
   { href: "/nutrition", label: "Nutrition", icon: Apple },
   { href: "/progress", label: "Progress", icon: ChartNoAxesCombined },
   { href: "/coach", label: "Coach", icon: Sparkles },
@@ -61,7 +62,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
           </aside>
           <nav className="fixed inset-x-0 bottom-0 z-40 transform-gpu border-t border-border bg-surface safe-bottom min-[880px]:hidden" aria-label="Primary navigation">
-            <div className="mx-auto grid max-w-xl grid-cols-5 px-1 py-1.5">
+            <div className="mx-auto grid max-w-xl grid-cols-6 px-1 py-1.5">
               {primary.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={href}
@@ -69,7 +70,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                   aria-current={isActive(href) ? "page" : undefined}
                   className={`flex min-w-0 flex-col items-center gap-0.5 px-0.5 py-0.5 text-[10px] leading-normal min-[375px]:text-[11px] ${isActive(href) ? "font-extrabold text-accent" : "font-semibold text-muted"}`}
                 >
-                  <span className={`flex h-8 w-12 items-center justify-center rounded-full ${isActive(href) ? "bg-accent-soft" : ""}`}>
+                  <span className={`flex h-8 w-10 items-center justify-center rounded-full ${isActive(href) ? "bg-accent-soft" : ""}`}>
                     <Icon size={18} strokeWidth={isActive(href) ? 2.25 : 1.8} aria-hidden="true" />
                   </span>
                   <span>{label}</span>

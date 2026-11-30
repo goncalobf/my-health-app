@@ -15,7 +15,6 @@ import {
   Footprints,
   CalendarPlus,
   Move,
-  BookOpen,
   ChevronRight,
 } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api";
@@ -123,12 +122,7 @@ export default function WorkoutsPage() {
         <div className="space-y-5">
           <WorkoutDayCard />
           <section aria-labelledby="activities-heading">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 id="activities-heading" className="section-title mb-0">Start or log an activity</h2>
-              <Link href="/workouts/jiu-jitsu" className="inline-flex min-h-10 items-center gap-1.5 text-xs font-extrabold text-accent hover:underline">
-                <BookOpen size={15} aria-hidden="true" /> Jiu-jitsu library
-              </Link>
-            </div>
+            <h2 id="activities-heading" className="section-title">Start or log an activity</h2>
             <div className="grid grid-cols-2 gap-2 min-[375px]:gap-3">
               <button onClick={() => startSession()} disabled={starting} className="card surface-link flex min-w-0 flex-col items-start gap-2 p-3 text-left text-sm font-bold disabled:opacity-50">
                 <span className="icon-frame"><Zap size={18} aria-hidden="true" /></span>

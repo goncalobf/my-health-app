@@ -8,12 +8,12 @@ import {
   rollFormat, rollLevel, rollLessons, rollNoteLimit, rollReview,
   type RollEntry, type RollInput, type RollPracticeSummary, type RollReview,
 } from "@/lib/jiu-jitsu-journal";
-import TechniqueCard from "../TechniqueCard";
+import TechniqueCard from "../library/TechniqueCard";
 import RollPractice, { rollTechniqueResult } from "./RollPractice";
 import { useRollRecording } from "./useRollRecording";
 
 const journalApi = "/api/jiu-jitsu/journal";
-const journalPath = "/workouts/jiu-jitsu/journal";
+const journalPath = "/jiu-jitsu/journal";
 
 async function journalRequest(path: string, method: "POST" | "DELETE", data: unknown) {
   const response = await fetch(path, {

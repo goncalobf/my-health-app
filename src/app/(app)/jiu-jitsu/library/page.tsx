@@ -6,9 +6,9 @@ export default function JiuJitsuPage() {
   return (
     <>
       <PageHeader
-        title="Jiu-jitsu"
+        title="Technique library"
         description={`${jiuJitsuTechniques.length} techniques across Gi and No-Gi. Find a demonstration and a drill for your next class.`}
-        back="/workouts"
+        back="/jiu-jitsu"
       />
       <JiuJitsuLibrary />
     </>

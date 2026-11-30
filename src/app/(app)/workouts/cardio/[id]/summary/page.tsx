@@ -218,8 +218,8 @@ export default function CardioSummaryPage({
       {mobility && (
         <Link href={`/workouts/mobility/${mobility.id}`} className="btn-ghost w-full">View routine</Link>
       )}
-      <Link href="/workouts" className="btn-primary mt-2 justify-center">
-        <Home size={18} /> Back to workouts
+      <Link href={isJiuJitsu ? "/jiu-jitsu" : "/workouts"} className="btn-primary mt-2 justify-center">
+        <Home size={18} /> {isJiuJitsu ? "Back to jiu-jitsu" : "Back to workouts"}
       </Link>
     </div>
   );

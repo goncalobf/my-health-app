@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CalendarPlus, ChevronDown, Mic, Search, Sparkles } from "lucide-react";
-import LogPastActivityModal from "@/components/LogPastActivityModal";
-import { JIU_JITSU } from "@/lib/jiu-jitsu";
+import { ChevronDown, Search, Sparkles } from "lucide-react";
 import {
   jiuJitsuFormats,
   jiuJitsuLevels,
@@ -24,7 +22,6 @@ const levels = ["All", ...practiceLevels] as const;
 export default function JiuJitsuLibrary() {
   const searchParams = useSearchParams();
   const [filters, setFilters] = useState(() => parseJiuJitsuFilters(Object.fromEntries(searchParams)));
-  const [logging, setLogging] = useState(false);
   const { format, level, category, search } = filters;
   const techniques = filterJiuJitsuTechniques(filters);
   const update = (change: Partial<JiuJitsuFilters>) => setFilters((current) => ({ ...current, ...change }));
@@ -42,30 +39,13 @@ export default function JiuJitsuLibrary() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap gap-2">
-        <button type="button" className="btn-ghost min-h-11 flex-1 whitespace-nowrap px-3" onClick={() => setLogging(true)}>
-          <CalendarPlus size={17} aria-hidden="true" /> Log session
-        </button>
-        <Link
-          className="btn-ghost min-h-11 flex-1 whitespace-nowrap px-3"
-          href={{ pathname: "/coach", query: { format } }}
-          prefetch={false}
-        >
-          <Sparkles size={17} aria-hidden="true" /> Ask Coach
-        </Link>
-      </div>
       <Link
-        href={{ pathname: "/workouts/jiu-jitsu/journal", query: { format, level: level === "All" ? undefined : level } }}
-        className="card surface-link flex min-h-16 items-center gap-3 p-4"
+        className="btn-ghost min-h-11 w-full whitespace-nowrap px-3"
+        href={{ pathname: "/coach", query: { format } }}
         prefetch={false}
       >
-        <Mic className="shrink-0 text-accent" size={21} aria-hidden="true" />
-        <span className="min-w-0 flex-1">
-          <span className="block text-sm font-extrabold">Roll journal</span>
-          <span className="mt-0.5 block text-xs text-muted">Talk through a roll and get a drill for your next class.</span>
-        </span>
+        <Sparkles size={17} aria-hidden="true" /> Ask Coach about {jiuJitsuFormats[format].name}
       </Link>
-      {logging && <LogPastActivityModal initialType={JIU_JITSU} onClose={() => setLogging(false)} />}
 
       <section className="card space-y-4 p-3 min-[375px]:p-4" aria-label="Technique filters">
         <div className="grid grid-cols-2 gap-2" role="group" aria-label="Training format">
